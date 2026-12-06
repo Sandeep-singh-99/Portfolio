@@ -57,7 +57,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <Link
             href={`/project/${_id}`}
             aria-label={`View details for ${projectName}`}
-            className="block h-full w-full"
+            className="relative block h-full w-full"
           >
             <Image
               src={projectImage}

@@ -93,13 +93,11 @@ export function GlobalChatWidget({
   }, [chatHistory, isStreaming]);
 
   const toggleChat = () => {
-    setIsOpen((prev) => {
-      const next = !prev;
-      if (!next && onClose) {
-        onClose();
-      }
-      return next;
-    });
+    const next = !isOpen;
+    setIsOpen(next);
+    if (!next && onClose) {
+      onClose();
+    }
   };
 
   // ─── Cancel any in-flight stream ──────────────────────────────────────

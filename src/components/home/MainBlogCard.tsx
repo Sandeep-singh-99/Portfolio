@@ -40,7 +40,7 @@ const MainBlogCard: React.FC<MainBlogCardProps> = ({
           <Link
             href={`/blog/${_id}`}
             aria-label={`Read article: ${title}`}
-            className="block h-full w-full"
+            className="relative block h-full w-full"
           >
             <Image
               src={image}
