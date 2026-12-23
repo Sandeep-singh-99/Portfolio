@@ -9,9 +9,7 @@ import {
   Github,
   Layers,
   Sparkles,
-  Grid,
   FileQuestion,
-  MessageSquare,
   ChevronRight,
 } from "lucide-react";
 import { ConnectDB } from "../../../../../lib/db";
@@ -437,31 +435,6 @@ export default async function ProjectPageById({
           </div>
         </section>
       )}
-
-      {/* 7. Bottom Collaboration CTA */}
-      <footer className="p-6 sm:p-8 rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-gradient-to-br from-zinc-50 via-white to-zinc-100 dark:from-zinc-900/80 dark:via-zinc-900/40 dark:to-zinc-950/80 text-center space-y-4 shadow-xs">
-        <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-          Interested in collaborating?
-        </h3>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-lg mx-auto">
-          Have an idea, project, or full-time role you’d like to discuss? Let’s
-          connect and build something exceptional together.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Button asChild size="default" className="cursor-pointer">
-            <Link href="/contact">
-              <MessageSquare className="size-4 mr-2" />
-              Get In Touch
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="default" className="cursor-pointer">
-            <Link href="/project/all-projects">
-              <Grid className="size-4 mr-2" />
-              Browse All Projects
-            </Link>
-          </Button>
-        </div>
-      </footer>
     </MotionContainer>
   );
 }
