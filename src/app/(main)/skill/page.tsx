@@ -13,12 +13,26 @@ export const metadata: Metadata = {
 
 const SkillGrid = dynamic(() => import("@/components/home/SkillGrid"), {
   loading: () => (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        {[...Array(12)].map((_, i) => (
-          <Skeleton key={i} className="h-8 w-24 rounded-lg" />
-        ))}
-      </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {[...Array(6)].map((_, i) => (
+        <div
+          key={i}
+          className="rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-[#161618] p-4 space-y-3"
+        >
+          <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800/80">
+            <div className="flex items-center gap-2.5">
+              <Skeleton className="size-8 rounded-lg" />
+              <Skeleton className="h-4 w-28 rounded-md" />
+            </div>
+            <Skeleton className="h-5 w-6 rounded-full" />
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {[...Array(4)].map((_, j) => (
+              <Skeleton key={j} className="h-7 w-16 rounded-lg" />
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   ),
 });
@@ -39,11 +53,21 @@ export default async function SkillPage() {
 
   return (
     <section aria-labelledby="skills-heading">
-      <div className="flex flex-col mb-4">
-        <p className="text-sm dark:text-gray-400 text-gray-700">Featured</p>
-        <h2 id="skills-heading" className="md:text-xl text-xl font-bold">
-          Skills
-        </h2>
+      <div className="flex items-end justify-between mb-4">
+        <div className="flex flex-col">
+          <p className="text-sm text-gray-700 dark:text-gray-400">Featured</p>
+          <h2
+            id="skills-heading"
+            className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
+          >
+            Skills
+          </h2>
+        </div>
+        {skills.length > 0 && (
+          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
+            {skills.length} {skills.length === 1 ? "skill" : "skills"}
+          </span>
+        )}
       </div>
 
       <SkillGrid skills={skills} />
