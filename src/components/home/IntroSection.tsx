@@ -104,11 +104,11 @@ export default function IntroSection({ intro }: { intro: IIntro }) {
       </div>
 
       {/* Bio / Description (Rendered immediately without opacity: 0 delay) */}
-      {/* <div>
-        <p className="text-base sm:text-lg text-muted-foreground/90 leading-relaxed font-normal whitespace-pre-wrap max-w-2xl text-pretty">
+      <div className="border-l-2 border-zinc-300 dark:border-zinc-700 pl-4 max-w-2xl">
+        <p className="text-sm sm:text-[15px] text-zinc-700 dark:text-zinc-300 leading-relaxed font-normal whitespace-pre-wrap text-pretty">
           {intro.desc}
         </p>
-      </div> */}
+      </div>
 
       {/* CTAs and Social Links */}
       <div className="flex flex-wrap items-center gap-3 pt-1">
