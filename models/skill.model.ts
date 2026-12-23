@@ -1,11 +1,13 @@
 import { Schema, model, models } from "mongoose";
+import {
+  SKILL_CATEGORY_VALUES,
+  type SkillCategory,
+} from "../src/lib/skill-categories";
 
 export interface ISkill {
   _id?: string;
-  skillCategory: string;
+  skillCategory: SkillCategory | string;
   skillName: string;
-  skillImage: string;
-  skillImagePublicId?: string;
   priority: number;
 }
 
@@ -14,18 +16,12 @@ const skillSchema = new Schema<ISkill>(
     skillCategory: {
       type: String,
       required: true,
+      enum: SKILL_CATEGORY_VALUES,
     },
     skillName: {
       type: String,
       required: true,
       trim: true,
-    },
-    skillImage: {
-      type: String,
-      required: true,
-    },
-    skillImagePublicId: {
-      type: String,
     },
     priority: {
       type: Number,

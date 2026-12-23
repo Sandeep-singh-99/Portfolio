@@ -21,13 +21,15 @@ import { toast } from "sonner";
 import { Layers, Wrench } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  SKILL_CATEGORY_TITLES,
+  SKILL_CATEGORY_VALUES,
+} from "@/lib/skill-categories";
 
 interface Skill {
   id: string;
   skillCategory: string;
   skillName: string;
-  skillImage: string;
-  skillImagePublicId: string;
   priority: number;
 }
 
@@ -143,17 +145,30 @@ export default function SortableSkillList({
       onDragEnd={handleDragEnd}
     >
       <div className="space-y-10">
-        {Object.entries(groupedSkills).map(([category, categorySkills]) => (
-          <div key={category} className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Layers className="h-5 w-5 text-primary" />
-              <h3 className="text-xl font-semibold capitalize tracking-tight">
-                {category}
-              </h3>
-              <Badge variant="secondary" className="ml-2">
-                {categorySkills.length}
-              </Badge>
-            </div>
+        {Object.entries(groupedSkills)
+          .sort(([a], [b]) => {
+            const ia = SKILL_CATEGORY_VALUES.indexOf(a.toLowerCase().trim());
+            const ib = SKILL_CATEGORY_VALUES.indexOf(b.toLowerCase().trim());
+            return ia === -1 && ib === -1
+              ? a.localeCompare(b)
+              : ia === -1
+                ? 1
+                : ib === -1
+                  ? -1
+                  : ia - ib;
+          })
+          .map(([category, categorySkills]) => (
+            <div key={category} className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Layers className="h-5 w-5 text-primary" />
+                <h3 className="text-xl font-semibold tracking-tight">
+                  {SKILL_CATEGORY_TITLES[category.toLowerCase().trim()] ||
+                    category}
+                </h3>
+                <Badge variant="secondary" className="ml-2">
+                  {categorySkills.length}
+                </Badge>
+              </div>
 
             <SortableContext
               items={categorySkills.map((s) => s.id)}
@@ -166,7 +181,7 @@ export default function SortableSkillList({
               </div>
             </SortableContext>
           </div>
-        ))}
+          ))}
       </div>
     </DndContext>
   );

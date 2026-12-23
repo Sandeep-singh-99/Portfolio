@@ -24,46 +24,39 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { SKILL_CATEGORIES } from "@/lib/skill-categories";
 
 export default function SkillForm() {
   const [skillCategory, setSkillCategory] = useState("");
   const [skillName, setSkillName] = useState("");
-  const [skillImage, setSkillImage] = useState<File | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!skillName || !skillCategory) {
+    if (!skillName.trim() || !skillCategory) {
       toast.error("All fields are required");
       return;
     }
 
-    if (!skillImage) {
-      toast.error("Please upload an image");
-      return;
-    }
-
-    const formData = new FormData();
-    formData.append("skillCategory", skillCategory);
-    formData.append("skillName", skillName);
-    if (skillImage) formData.append("skillImage", skillImage);
-
     try {
       const response = await fetch("/api/skill", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          skillCategory,
+          skillName: skillName.trim(),
+        }),
       });
       const result = await response.json();
       if (response.ok) {
         toast.success("Skill added successfully");
         setSkillName("");
-        setSkillImage(null);
       } else {
         toast.error(result.error || "Failed to add skill");
       }
     } catch (error) {
-      console.error("Error uploading skill:", error);
-      toast.error("Failed to upload skill");
+      console.error("Error adding skill:", error);
+      toast.error("Failed to add skill");
     }
   };
   return (
@@ -88,13 +81,12 @@ export default function SkillForm() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>Frontend</SelectLabel>
-                    <SelectItem value="frontend">Frontend</SelectItem>
-                    <SelectItem value="backend">Backend</SelectItem>
-                    <SelectItem value="tools">Tools</SelectItem>
-                    <SelectItem value="database">Database</SelectItem>
-                    <SelectItem value="language">Language</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                    <SelectLabel>Categories</SelectLabel>
+                    {SKILL_CATEGORIES.map((category) => (
+                      <SelectItem key={category.value} value={category.value}>
+                        {category.label}
+                      </SelectItem>
+                    ))}
                   </SelectGroup>
                 </SelectContent>
               </Select>
@@ -106,14 +98,6 @@ export default function SkillForm() {
                 name="name"
                 value={skillName}
                 onChange={(e) => setSkillName(e.target.value)}
-              />
-            </div>
-            <div className="grid gap-3">
-              <Label>Skill Image</Label>
-              <Input
-                type="file"
-                accept="image/*"
-                onChange={(e) => setSkillImage(e.target.files?.[0] || null)}
               />
             </div>
           </div>

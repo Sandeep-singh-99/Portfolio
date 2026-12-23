@@ -5,17 +5,12 @@ import { Separator } from "@/components/ui/separator";
 import SkillForm from "./_components/skillForm";
 import { ConnectDB } from "../../../../../lib/db";
 import Skill from "../../../../../models/skill.model";
-import Image from "next/image";
-import DeleteSkill from "./_components/deleteSkill";
-import { Layers, Wrench } from "lucide-react";
 import SortableSkillList from "./_components/SortableSkillList";
 
 interface Skill {
   id: string;
   skillCategory: string;
   skillName: string;
-  skillImage: string;
-  skillImagePublicId: string;
   priority: number;
   createdAt?: string;
   updatedAt?: string;
@@ -29,8 +24,6 @@ async function fetchSkills(): Promise<Skill[]> {
     id: skill._id.toString(),
     skillCategory: skill.skillCategory,
     skillName: skill.skillName,
-    skillImage: skill.skillImage,
-    skillImagePublicId: skill.skillImagePublicId,
     priority: skill.priority ?? 0,
     createdAt: skill.createdAt ? new Date(skill.createdAt).toISOString() : "",
     updatedAt: skill.updatedAt ? new Date(skill.updatedAt).toISOString() : "",

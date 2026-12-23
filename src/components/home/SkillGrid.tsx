@@ -1,26 +1,11 @@
 "use client";
 
 import React, { useMemo } from "react";
-import Image from "next/image";
 import { ISkill } from "../../../models/skill.model";
-
-const CATEGORY_ORDER = [
-  "frontend",
-  "backend",
-  "database",
-  "language",
-  "tools",
-  "other",
-];
-
-const CATEGORY_TITLES: Record<string, string> = {
-  frontend: "Frontend",
-  backend: "Backend",
-  database: "Database",
-  language: "Languages",
-  tools: "Tools & DevOps",
-  other: "Other",
-};
+import {
+  SKILL_CATEGORY_TITLES,
+  SKILL_CATEGORY_VALUES,
+} from "@/lib/skill-categories";
 
 export default function SkillGrid({ skills }: { skills: ISkill[] }) {
   // Group skills by category
@@ -39,8 +24,8 @@ export default function SkillGrid({ skills }: { skills: ISkill[] }) {
   // Order categories
   const categories = useMemo(() => {
     return Object.keys(grouped).sort((a, b) => {
-      const ia = CATEGORY_ORDER.indexOf(a);
-      const ib = CATEGORY_ORDER.indexOf(b);
+      const ia = SKILL_CATEGORY_VALUES.indexOf(a);
+      const ib = SKILL_CATEGORY_VALUES.indexOf(b);
       return ia === -1 && ib === -1
         ? a.localeCompare(b)
         : ia === -1
@@ -58,7 +43,7 @@ export default function SkillGrid({ skills }: { skills: ISkill[] }) {
         if (categorySkills.length === 0) return null;
 
         const title =
-          CATEGORY_TITLES[category] ||
+          SKILL_CATEGORY_TITLES[category] ||
           category.charAt(0).toUpperCase() + category.slice(1);
 
         return (
@@ -85,17 +70,6 @@ export default function SkillGrid({ skills }: { skills: ISkill[] }) {
                     transition-all duration-200 cursor-default select-none
                   "
                 >
-                  {skill.skillImage && (
-                    <div className="relative size-4 shrink-0 transition-transform duration-200 group-hover:scale-110">
-                      <Image
-                        src={skill.skillImage}
-                        alt={skill.skillName}
-                        fill
-                        sizes="16px"
-                        className="object-contain"
-                      />
-                    </div>
-                  )}
                   <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
                     {skill.skillName}
                   </span>

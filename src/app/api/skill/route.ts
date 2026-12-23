@@ -1,58 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ConnectDB } from "../../../../lib/db";
-import { v2 as cloudinary } from "cloudinary";
 import { revalidatePath } from "next/cache";
 import Skill from "../../../../models/skill.model";
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
-  api_key: process.env.CLOUDINARY_API_KEY!,
-  api_secret: process.env.CLOUDINARY_API_SECRET!,
-});
-
-async function uploadToCloudinary(file: File, type: "image" | "auto"): Promise<[string, string]> {
-  const buffer = Buffer.from(await file.arrayBuffer());
-
-  return new Promise((resolve, reject) => {
-    cloudinary.uploader.upload_stream(
-      { resource_type: type, folder: "portfolio/intro" },
-      (err, result) => {
-        if (err || !result?.secure_url) return reject("Cloudinary upload failed");
-        resolve([result.secure_url, result.public_id]);
-      }
-    ).end(buffer);
-  });
-}
-
+import { SKILL_CATEGORY_VALUES } from "@/lib/skill-categories";
 
 export async function POST(req: NextRequest) {
     try {
         await ConnectDB();
 
-        const formData = await req.formData();
-        const skillCategory = formData.get("skillCategory") as string;
-        const skillName = formData.get("skillName") as string;
-        const image = formData.get("skillImage") as File;
+        const body = await req.json();
+        const skillCategory = typeof body.skillCategory === "string" ? body.skillCategory.trim() : "";
+        const skillName = typeof body.skillName === "string" ? body.skillName.trim() : "";
 
         if (!skillName) {
             return NextResponse.json({ error: "Skill name is required" }, { status: 400 });
         }
-        if (!image || !(image instanceof File)) {
-            return NextResponse.json({ error: "Skill image is required" }, { status: 400 });
+        if (!skillCategory || !SKILL_CATEGORY_VALUES.includes(skillCategory)) {
+            return NextResponse.json({ error: "Invalid skill category" }, { status: 400 });
         }
-
-        const [skillImage, skillImagePublicId] = await uploadToCloudinary(image, "image");
 
         const newSkill = await Skill.create({
             skillCategory,
             skillName,
-            skillImage,
-            skillImagePublicId
         });
 
-        revalidatePath("/admin-panel/skill")
+        revalidatePath("/admin-panel/skill");
+        revalidatePath("/skill");
         revalidatePath("/");
-        return NextResponse.json( { data: newSkill }, { status: 201 });
+        return NextResponse.json({ data: newSkill }, { status: 201 });
     } catch (error) {
         return NextResponse.json({ error: "Failed to create skill" }, { status: 500 });
     }

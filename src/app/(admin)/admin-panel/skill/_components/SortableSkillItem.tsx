@@ -4,7 +4,6 @@ import React from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Card, CardContent } from "@/components/ui/card";
-import Image from "next/image";
 import DeleteSkill from "./deleteSkill";
 import { GripVertical } from "lucide-react";
 
@@ -12,8 +11,6 @@ interface Skill {
   id: string;
   skillCategory: string;
   skillName: string;
-  skillImage: string;
-  skillImagePublicId: string;
   priority: number;
 }
 
@@ -52,14 +49,6 @@ export function SortableSkillItem({ skill }: SortableSkillItemProps) {
               <GripVertical className="h-4 w-4 text-muted-foreground" />
             </div>
 
-            <div className="relative h-10 w-10 rounded-md overflow-hidden bg-muted p-1">
-              <Image
-                src={skill.skillImage}
-                alt={skill.skillName}
-                fill
-                className="object-contain"
-              />
-            </div>
             <span className="font-medium truncate">{skill.skillName}</span>
           </div>
           <div className="opacity-0 group-hover:opacity-100 transition-opacity">
